@@ -22,6 +22,8 @@ npm run preview  # dist/ lokal ansehen (inkl. Service Worker)
 
 `dist/` auf einen beliebigen statischen Host legen; Unterordner funktionieren. Installation und Offline-Betrieb brauchen HTTPS.
 
+Für Vercel liegt eine `vercel.json` bei: Repository importieren, weitere Einstellungen sind nicht nötig.
+
 Auf iPhone und iPad: Seite in Safari öffnen, **Teilen**, dann **Zum Home-Bildschirm**.
 
 ## Aufbau
