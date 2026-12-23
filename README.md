@@ -1,10 +1,11 @@
-# Flip 7
+# Flip 7 Zähler
 
-Inoffizielle Web-App zum Kartenspiel Flip 7, gebaut mit Vite und Svelte. Sie läuft im Browser und als installierte PWA auf iPhone, iPad und Desktop, auch offline.
+Inoffizielle Zähl-App für das Kartenspiel Flip 7, gebaut mit Vite und Svelte. Ihr spielt mit den echten Karten und tippt an, was vor euch liegt. Die App rechnet und führt den Spielstand.
 
-- **Spielen:** 2 bis 8 Plätze, frei gemischt aus Menschen (am selben Gerät) und Bots in drei Stärken
-- **Punkteblock:** für Runden mit den echten Karten, mit Kartenauswahl, Verlauf und Korrektur der letzten Runde
-- Spielstände bleiben lokal auf dem Gerät (`localStorage`), es gibt keinen Server
+- Zählt Zahlen, Boni, ×2 und den Flip-7-Bonus, erkennt doppelte Zahlen und berücksichtigt Second Chance
+- 2 bis 12 Spieler, Namen und Mitspieler auch mitten in der Partie änderbar
+- Rückgängig für jede Eingabe, Verlauf mit änderbaren Punkten
+- PWA für iPhone, iPad und Desktop, auch offline. Spielstände bleiben lokal auf dem Gerät
 
 ## Entwickeln
 
@@ -13,25 +14,15 @@ Benötigt Node 22.12 oder neuer.
 ```sh
 npm install
 npm run dev      # Entwicklungsserver, auch im WLAN erreichbar
-npm test         # Tests der Spiellogik
+npm test         # Tests der Zähllogik
 npm run build    # fertige App in dist/
 npm run preview  # dist/ lokal ansehen (inkl. Service Worker)
 ```
 
 ## Veröffentlichen
 
-`dist/` auf einen beliebigen statischen Host legen; Unterordner funktionieren. Installation und Offline-Betrieb brauchen HTTPS.
-
-Für Vercel liegt eine `vercel.json` bei: Repository importieren, weitere Einstellungen sind nicht nötig.
+Auf Vercel das Repository importieren, die `vercel.json` regelt den Rest. Jeder andere statische Host funktioniert auch (`dist/`). Installation und Offline-Betrieb brauchen HTTPS.
 
 Auf iPhone und iPad: Seite in Safari öffnen, **Teilen**, dann **Zum Home-Bildschirm**.
-
-## Aufbau
-
-- `src/lib/engine.js`: Regeln, ohne Abhängigkeit zur Oberfläche
-- `src/lib/bot.js`: Entscheidungen der Bots
-- `src/lib/game.svelte.js`: Ablauf, Pausen, Speichern
-- `src/components/`: Oberfläche
-- `scripts/icons.mjs`: erzeugt die App-Icons neu (braucht Playwright)
 
 Die Schriften Shrikhand und Figtree stehen unter der SIL Open Font License (`src/fonts/`).

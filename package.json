@@ -1,9 +1,9 @@
 {
-  "name": "flip7-pwa",
+  "name": "flip7-zaehler",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Inoffizielle Flip-7-Web-App: gegen Bots oder zusammen an einem Gerät spielen, plus Punkteblock",
+  "description": "Inoffizielle Zähl-App für Flip 7 mit echten Karten",
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",

@@ -1,7 +1,7 @@
 <script>
   import Sheet from './Sheet.svelte';
-  import { says } from '../lib/game.svelte.js';
-  let { s, onnext, onhome, onrestart } = $props();
+  import { says } from '../lib/text.js';
+  let { s, onnext, onrestart, other } = $props();
   const won = $derived(s.winner !== null);
   const rows = $derived([...s.players].sort((a, b) => b.total - a.total));
   const top = $derived(Math.max(s.target, rows[0].total));
@@ -24,10 +24,10 @@
   {#snippet footer()}
     {#if won}
       <button class="btn main" onclick={onrestart}>Nochmal spielen</button>
-      <button class="btn" onclick={onhome}>Zum Start</button>
+      <button class="btn" onclick={other.run}>{other.label}</button>
     {:else}
       <button class="btn main" onclick={onnext}>Nächste Runde</button>
-      <button class="btn" onclick={onhome}>Pause</button>
+      <button class="btn" onclick={other.run}>{other.label}</button>
     {/if}
   {/snippet}
 </Sheet>
